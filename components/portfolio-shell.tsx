@@ -114,8 +114,8 @@ const experience = [
     role: "Frontend Developer",
     period: "Dec 2023 - Present",
     highlights: [
-      "Built LeadPilot AI, a voice and chat lead-generation platform, across frontend and backend in Next.js; cut voice response latency from ~7–8s to ~2–3s with chunked TTS streaming.",
-      "Owned NgRx store architecture and REST API integration on Dubai RTA e-NOC (government portal), then independently maintained it for 3–4 months, including accessibility (ARIA, keyboard navigation, screen-reader support).",
+      "Built LeadPilot AI end-to-end (Next.js frontend + backend): embeddable voice/chat widget with LiveKit, OpenAI, SSE streaming, and RAG, turning visitor conversations into deduped CRM leads.",
+      "Owned NgRx store architecture and REST API integration on Dubai RTA e-NOC (government portal), then independently maintained it for 3-4 months, including accessibility (ARIA, keyboard navigation, screen-reader support).",
       "Delivered production React, Next.js, and Angular applications across SaaS, healthcare, education, and government domains, with real-time (Socket.IO/SSE), RAG, and payment integrations.",
     ],
   },
@@ -175,7 +175,10 @@ const projects = [
     description:
       "Developed GPS-based attendance, travel allowance, floor-wise planning, and multi-role dynamic forms in a legacy codebase (Amplify Infra). Built document management with upload/edit/delete, password protection, and folders, plus Framer Motion animations (Vibhu Venture Partners).",
     tags: ["React.js", "Redux", "Google APIs", "Framer Motion"],
-    link: "https://amplifyinfra.com",
+    links: [
+      { label: "Amplify", href: "https://amplifyinfra.com" },
+      { label: "Vibhu", href: "https://vibhu.vc" },
+    ],
   },
   {
     title: "TheShare",
@@ -196,9 +199,9 @@ const contactLinks = [
   },
   {
     label: "Phone",
-    href: "tel:+917327020994",
+    href: "#resume",
     icon: Phone,
-    value: "+91 7327020994",
+    value: "Available in resume",
   },
   {
     label: "LinkedIn",
@@ -457,7 +460,7 @@ export function PortfolioShell() {
                 Software Engineer
               </span>
               <span className="rounded-full border border-white/10 px-4 py-2 text-xs uppercase tracking-[0.35em] text-slatecool">
-                Frontend &amp; Full-Stack · React · Next.js · TypeScript
+                Frontend &amp; Full-Stack · React · Next.js · Angular
               </span>
             </motion.div>
             <motion.p
@@ -513,11 +516,13 @@ export function PortfolioShell() {
                 <span className="break-all">chandanswarnakar13@gmail.com</span>
               </a>
               <a
-                href="tel:+917327020994"
+                href="https://github.com/its-Chandan137"
+                target="_blank"
+                rel="noreferrer"
                 className="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/[0.03] px-4 py-3 transition hover:border-ember/30 hover:bg-white/[0.06]"
               >
-                <Phone size={16} className="flex-none text-ember" />
-                +91 7327020994
+                <FolderGit2 size={16} className="flex-none text-ember" />
+                GitHub
               </a>
               <div className="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/[0.03] px-4 py-3">
                 <MapPin size={16} className="flex-none text-ember" />
@@ -706,18 +711,33 @@ export function PortfolioShell() {
                 <div className="relative">
                   <div className="flex items-start justify-between gap-4">
                     <p className="section-kicker">Case Study {String(index + 1).padStart(2, "0")}</p>
-                    {project.link ? (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-slatecool transition hover:border-ember/40 hover:text-white"
-                        aria-label={`Open ${project.title}`}
-                      >
-                        Live
-                        <ExternalLink size={12} />
-                      </a>
-                    ) : null}
+                    {(() => {
+                      const projectLinks =
+                        "links" in project && project.links
+                          ? project.links
+                          : "link" in project && project.link
+                            ? [{ label: "Live", href: project.link }]
+                            : [];
+
+                      return projectLinks.length > 0 ? (
+                        <div className="flex flex-wrap items-center justify-end gap-2">
+                          {projectLinks.map((item) => (
+                            <a
+                              key={item.href}
+                              href={item.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-2 rounded-full border border-ember/40 bg-ember/10 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-100 shadow-[0_0_18px_rgba(245,158,11,0.12)] transition hover:-translate-y-0.5 hover:border-ember/70 hover:bg-ember/20 hover:text-white"
+                              aria-label={`Open ${project.title} ${item.label}`}
+                            >
+                              <span className="h-1.5 w-1.5 rounded-full bg-ember shadow-[0_0_8px_rgba(245,158,11,0.9)]" />
+                              {item.label}
+                              <ExternalLink size={13} />
+                            </a>
+                          ))}
+                        </div>
+                      ) : null;
+                    })()}
                   </div>
                   <h3 className="mt-4 font-heading text-2xl uppercase tracking-[0.1em] text-white sm:text-3xl sm:tracking-[0.14em]">
                     {project.title}
@@ -788,6 +808,38 @@ export function PortfolioShell() {
               <div className="mt-8 space-y-3">
                 {contactLinks.map((item) => {
                   const Icon = item.icon;
+                  const isPhone = item.label === "Phone";
+
+                  if (isPhone) {
+                    return (
+                      <div
+                        key={item.label}
+                        className="flex min-w-0 items-center gap-4 rounded-[1.4rem] border border-white/10 bg-white/[0.04] px-4 py-4"
+                      >
+                        <span className="flex-none rounded-2xl border border-ember/25 bg-ember/10 p-3 text-ember">
+                          <Icon size={18} />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-xs uppercase tracking-[0.28em] text-slatecool">
+                            {item.label}
+                          </span>
+                          <span className="mt-1 block text-sm text-slatecool">
+                            Available in resume
+                          </span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setResumeOpen(true)}
+                          className="inline-flex flex-none items-center gap-2 rounded-full border border-ember/40 bg-ember/10 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-100 shadow-[0_0_18px_rgba(245,158,11,0.12)] transition hover:-translate-y-0.5 hover:border-ember/70 hover:bg-ember/20 hover:text-white"
+                          aria-label="Open resume to view phone number"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-ember shadow-[0_0_8px_rgba(245,158,11,0.9)]" />
+                          Resume
+                          <FileText size={13} />
+                        </button>
+                      </div>
+                    );
+                  }
 
                   return (
                     <a
@@ -941,7 +993,7 @@ export function PortfolioShell() {
       <footer className="section-shell pb-10">
         <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-xs uppercase tracking-[0.22em] text-slatecool sm:flex-row sm:items-center sm:justify-between">
           <p>Chandan Swarnakar</p>
-          <p>Software Engineering · React · Next.js · TypeScript · Real-time &amp; AI</p>
+          <p>Software Engineering · React · Next.js · Angular · TypeScript · Real-time &amp; AI</p>
           <p className="inline-flex items-center gap-2">
             <FolderGit2 size={14} />
             Next.js 14 + Three.js + Framer Motion
