@@ -7,6 +7,8 @@ import {
   Blocks,
   CheckCircle2,
   Download,
+  ExternalLink,
+  FileText,
   FolderGit2,
   GitBranch,
   Globe,
@@ -18,10 +20,10 @@ import {
   PanelsTopLeft,
   Phone,
   Radio,
-  Wrench,
+  ShieldCheck,
   X,
 } from "lucide-react";
-import { motion, useScroll } from "framer-motion";
+import { AnimatePresence, motion, useScroll } from "framer-motion";
 
 const HeroScene = dynamic(() => import("@/components/hero-scene"), {
   ssr: false,
@@ -53,34 +55,56 @@ const skills = [
     items: [
       "React.js",
       "Next.js 14",
-      "Redux Toolkit",
+      "Angular (18+)",
       "Tailwind CSS",
       "SCSS",
       "Bootstrap",
-      "Angular",
-      "NgRx",
-      "RxJS",
+      "Vite",
+      "Framer Motion",
     ],
   },
   {
     title: "Languages",
     icon: Blocks,
-    items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "SQL"],
+    items: ["TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3"],
   },
   {
-    title: "Backend & Data",
+    title: "Backend & APIs",
     icon: GitBranch,
-    items: ["Node.js", "REST APIs", "PostgreSQL", "Prisma ORM"],
+    items: ["Node.js", "Next.js Server-Side", "REST APIs", "PostgreSQL", "Prisma ORM"],
   },
   {
-    title: "Real-Time & AI",
+    title: "State, Real-Time & AI",
     icon: Radio,
-    items: ["Socket.IO", "WebSocket", "Server-Sent Events (SSE)", "LiveKit", "OpenAI API", "RAG"],
+    items: [
+      "Redux Toolkit",
+      "NgRx",
+      "RxJS",
+      "Socket.IO",
+      "SSE",
+      "LiveKit",
+      "OpenAI API",
+      "RAG",
+      "STT / TTS",
+    ],
   },
   {
-    title: "Tools & Integrations",
-    icon: Wrench,
-    items: ["Git", "Vite", "Google APIs", "Razorpay"],
+    title: "Performance & Accessibility",
+    icon: ShieldCheck,
+    items: [
+      "Performance Optimization",
+      "Code Splitting",
+      "Lazy Loading",
+      "Semantic HTML",
+      "ARIA",
+      "Keyboard Navigation",
+      "Screen Reader Support",
+    ],
+  },
+  {
+    title: "Tools & Delivery",
+    icon: FolderGit2,
+    items: ["Git", "GitHub Actions", "GitLab CI/CD", "Azure DevOps", "Vercel", "Razorpay", "Google APIs"],
   },
 ];
 
@@ -90,9 +114,9 @@ const experience = [
     role: "Frontend Developer",
     period: "Dec 2023 - Present",
     highlights: [
-      "Building production React, Next.js, and Angular applications in TypeScript across healthcare, ed-tech, government, and SaaS domains.",
-      "Developing reusable UI systems, complex state management with Redux Toolkit and NgRx, and real-time interfaces using Socket.IO and SSE.",
-      "Delivering full-stack features with Node.js and PostgreSQL, and integrating OpenAI API and RAG-based capabilities into user-facing products.",
+      "Built LeadPilot AI, a voice and chat lead-generation platform, across frontend and backend in Next.js; cut voice response latency from ~7–8s to ~2–3s with chunked TTS streaming.",
+      "Owned NgRx store architecture and REST API integration on Dubai RTA e-NOC (government portal), then independently maintained it for 3–4 months, including accessibility (ARIA, keyboard navigation, screen-reader support).",
+      "Delivered production React, Next.js, and Angular applications across SaaS, healthcare, education, and government domains, with real-time (Socket.IO/SSE), RAG, and payment integrations.",
     ],
   },
 ];
@@ -100,45 +124,66 @@ const experience = [
 const projects = [
   {
     title: "LeadPilot AI",
-    subtitle: "AI Voice and Chat Lead-Generation Platform (Vedhas project)",
+    subtitle: "AI Voice & Chat Lead-Generation Platform",
     description:
-      "Built an embeddable chat and voice widget that uses RAG over business knowledge to answer visitor questions and convert conversations into CRM leads. Engineered low-latency voice streaming with LiveKit and OpenAI TTS over SSE, including speech-to-text normalization for spoken emails and phone numbers. Designed a conversation-scoped, idempotent lead model to prevent duplicates, with calls and leads visible in a dashboard.",
-    tags: ["Next.js 14", "TypeScript", "Node.js", "PostgreSQL", "Prisma", "LiveKit", "OpenAI API", "SSE"],
+      "Built an embeddable chat and voice widget end-to-end (frontend and backend in Next.js), from first version to production. Cut voice response latency from ~7–8s to ~2–3s by chunking TTS playback, streamed responses over SSE, and integrated LiveKit + OpenAI for real-time voice. Added RAG over business knowledge and an idempotent conversation-to-CRM lead flow, with STT normalization for spoken emails and phone numbers.",
+    tags: ["Next.js 14", "TypeScript", "LiveKit", "OpenAI API", "SSE", "RAG", "Prisma"],
+    link: "https://leadpilotgrowth.com",
   },
   {
-    title: "FretBox / InternBox",
-    subtitle: "Hostel Management SaaS",
+    title: "RTA e-NOC",
+    subtitle: "Dubai Government Infrastructure Clearance Portal",
     description:
-      "Built a real-time chat system from scratch with Socket.IO, covering the frontend and backend, file uploads, online/offline status, read receipts, and student-to-management request flows. Identified and fixed numerous pre-existing platform bugs alongside feature development.",
-    tags: ["React", "Socket.IO", "Redux", "SCSS"],
+      "Owned NgRx store architecture and REST API integration during 10+ months of Angular development. Independently maintained the application for 3–4 months after the team moved off, fixing bugs while new features were built by another team. Delivered accessibility: keyboard navigation, skip-to-content, text resizing, TTS, high-contrast mode, and ARIA/semantic markup verified with screen readers.",
+    tags: ["Angular", "NgRx", "RxJS", "REST APIs", "Accessibility"],
+    link: "https://noc.rta.ae",
+  },
+  {
+    title: "FretBox",
+    subtitle: "Hostel & Campus Management SaaS",
+    description:
+      "Building and maintaining the Classroom Attendance and Monitoring module: dashboards, lecture management, scheduling, student profiles, leave management, and role-based views. Implemented attendance-correction and leave-review workflows with approval/rejection modals, plus face recognition and student registration UI with gallery/list/popup views. Built data-heavy screens with pagination, debounced search, bulk upload, and PDF/Excel exports.",
+    tags: ["Angular 18", "TypeScript", "RxJS", "REST APIs"],
+    link: "https://www.fretbox.in",
+  },
+  {
+    title: "Smart Health Assist",
+    subtitle: "Family Healthcare Platform (Web Portal)",
+    description:
+      "Built most of the frontend across dashboards, family management, appointments, doctor discovery, health records, and medicine purchase. Integrated REST APIs, Google location services, and Razorpay checkout with payment verification.",
+    tags: ["React.js", "REST APIs", "Razorpay", "Google APIs"],
+    link: "https://portal.smarthealthassist.com",
+  },
+  {
+    title: "InternBox",
+    subtitle: "Internship & Hiring Portal",
+    description:
+      "Developed the employer-side real-time chat frontend with live messaging, read receipts, and Socket.IO reconnection handling. Implemented file sharing with previews, REST API-based file upload, and notifications.",
+    tags: ["React.js", "Socket.IO", "REST APIs"],
   },
   {
     title: "Thrivent / Rightwise Prep",
     subtitle: "US Ed-Tech Portal",
     description:
-      "Built a design system covering colors, typography, forms, modals, dashboards, and sidebars, and implemented all frontend pages, including authentication flows. Co-led frontend development with a senior lead and worked alongside a junior intern.",
-    tags: ["React", "Vite", "SCSS"],
+      "Co-led frontend development with a senior lead, building pages and authentication flows and configuring Vite. Built reusable design-system components including forms, modals, dashboards, and sidebars.",
+    tags: ["React.js", "Vite", "SCSS"],
+    link: "https://thrive.gratitudeinitiative.org",
   },
   {
-    title: "Smart Health Assist",
-    subtitle: "Healthcare Platform",
+    title: "Amplify Infra & Vibhu Venture",
+    subtitle: "Construction Ops & VC Platform",
     description:
-      "Built most UI pages, including appointment booking, medicine purchase, patient status monitoring, partner and nurse data entry, and per-patient report storage.",
-    tags: ["React", "REST APIs"],
+      "Developed GPS-based attendance, travel allowance, floor-wise planning, and multi-role dynamic forms in a legacy codebase (Amplify Infra). Built document management with upload/edit/delete, password protection, and folders, plus Framer Motion animations (Vibhu Venture Partners).",
+    tags: ["React.js", "Redux", "Google APIs", "Framer Motion"],
+    link: "https://amplifyinfra.com",
   },
   {
-    title: "Amplify Infra",
-    subtitle: "Construction Management App",
+    title: "TheShare",
+    subtitle: "Local Network File Transfer (Personal Project)",
     description:
-      "Built GPS-based attendance, travel allowance tracking, and floor-wise portion planning features. Architected complex multi-role dynamic forms across a legacy codebase.",
-    tags: ["React", "Redux", "Google APIs"],
-  },
-  {
-    title: "RTA e-NOC System",
-    subtitle: "Dubai Government Infrastructure Clearance Portal",
-    description:
-      "Owned Angular and NgRx store architecture, API integration, and backend data synchronization for a Dubai government NOC application used for infrastructure projects. Kept the frontend running independently for 4+ months after a team reduction, resolving issues and owning most frontend work.",
-    tags: ["Angular", "NgRx"],
+      "Built a WeTransfer-style app for laptop–phone transfers over a local network, with QR-code pairing, two-way drag-and-drop, and transfer progress.",
+    tags: ["Next.js 14", "Tailwind CSS", "Socket.IO"],
+    link: "https://theshare.vercel.app",
   },
 ];
 
@@ -176,7 +221,7 @@ const contactLinks = [
 ];
 
 const education = {
-  period: "2021",
+  period: "2017 - 2021",
   degree: "B.Tech in Computer Science",
   school: "Biju Patnaik University of Technology",
   cgpa: "8.2",
@@ -203,6 +248,7 @@ function SectionHeading({
 export function PortfolioShell() {
   const [activeSection, setActiveSection] = useState("hero");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [form, setForm] = useState({
     name: "",
@@ -220,6 +266,20 @@ export function PortfolioShell() {
       setStatus("sent");
     }
   }, []);
+
+  useEffect(() => {
+    if (!resumeOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setResumeOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [resumeOpen]);
 
   useEffect(() => {
     function updateActiveSection() {
@@ -394,10 +454,10 @@ export function PortfolioShell() {
               className="mt-5 flex flex-wrap items-center gap-3"
             >
               <span className="rounded-full border border-ember/30 bg-ember/10 px-4 py-2 text-xs uppercase tracking-[0.35em] text-amber-100">
-                Frontend Developer
+                Software Engineer
               </span>
               <span className="rounded-full border border-white/10 px-4 py-2 text-xs uppercase tracking-[0.35em] text-slatecool">
-                React · Next.js · TypeScript · Angular
+                Frontend &amp; Full-Stack · React · Next.js · TypeScript
               </span>
             </motion.div>
             <motion.p
@@ -408,9 +468,10 @@ export function PortfolioShell() {
               transition={{ duration: 0.55, ease: "easeOut" }}
               className="mt-8 max-w-2xl text-base leading-8 text-slatecool sm:text-lg"
             >
-              Frontend Developer with nearly 3 years of experience building production React,
-              Next.js, and Angular applications in TypeScript across healthcare, ed-tech,
-              government, and SaaS domains.
+              Software Engineer with 3+ years of experience building web applications in React,
+              Next.js, Angular, and TypeScript for SaaS, healthcare, education, and government
+              products. At Vedhas, I built LeadPilot AI across frontend and backend and brought
+              its voice response time down from ~7–8s to ~2–3s.
             </motion.p>
             <motion.div
               variants={{
@@ -427,14 +488,14 @@ export function PortfolioShell() {
                 View My Work
                 <ArrowRight size={16} />
               </a>
-              <a
-                href="/Chandan_Frontend_Developer.pdf"
-                download
+              <button
+                type="button"
+                onClick={() => setResumeOpen(true)}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm uppercase tracking-[0.2em] text-white transition hover:border-ember/60 hover:bg-white/5"
               >
-                Download Resume
-                <Download size={16} />
-              </a>
+                View Resume
+                <FileText size={16} />
+              </button>
             </motion.div>
             <motion.div
               variants={{
@@ -460,7 +521,7 @@ export function PortfolioShell() {
               </a>
               <div className="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/[0.03] px-4 py-3">
                 <MapPin size={16} className="flex-none text-ember" />
-                Hyderabad, India
+                <span>Hyderabad, India <span className="text-slatecool/70">(open to Bengaluru)</span></span>
               </div>
               <a
                 href="https://linkedin.com/in/chandanswarnakar"
@@ -572,7 +633,7 @@ export function PortfolioShell() {
           <SectionHeading
             kicker="EXPERIENCE"
             title="WORK TIMELINE"
-            copy="Frontend development role delivering production web applications across healthcare, ed-tech, government, and SaaS domains."
+            copy="3+ years building and owning production web applications across SaaS, healthcare, education, and government domains."
           />
           <div ref={timelineRef} className="relative mt-16 grid gap-10 lg:grid-cols-[140px_1fr]">
             <div className="hidden lg:block">
@@ -629,7 +690,7 @@ export function PortfolioShell() {
           <SectionHeading
             kicker="PROJECTS"
             title="SELECTED WORK"
-            copy="Production projects across healthcare, ed-tech, government, and SaaS, including AI-powered and real-time experiences."
+            copy="Production work across SaaS, healthcare, education, and government products, plus selected personal builds."
           />
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             {projects.map((project, index) => (
@@ -643,7 +704,21 @@ export function PortfolioShell() {
               >
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.18),transparent_36%)] opacity-0 transition group-hover:opacity-100" />
                 <div className="relative">
-                  <p className="section-kicker">Case Study {String(index + 1).padStart(2, "0")}</p>
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="section-kicker">Case Study {String(index + 1).padStart(2, "0")}</p>
+                    {project.link ? (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-slatecool transition hover:border-ember/40 hover:text-white"
+                        aria-label={`Open ${project.title}`}
+                      >
+                        Live
+                        <ExternalLink size={12} />
+                      </a>
+                    ) : null}
+                  </div>
                   <h3 className="mt-4 font-heading text-2xl uppercase tracking-[0.1em] text-white sm:text-3xl sm:tracking-[0.14em]">
                     {project.title}
                   </h3>
@@ -708,7 +783,7 @@ export function PortfolioShell() {
               <SectionHeading
                 kicker="CONTACT"
                 title="LET'S BUILD SOMETHING GREAT"
-                copy="Open to frontend developer roles. If you need someone who can own modules end-to-end, let's talk."
+                copy="Open to Software Engineer and Frontend roles (Hyderabad or Bengaluru). If you need someone who can own modules end-to-end, let's talk."
               />
               <div className="mt-8 space-y-3">
                 {contactLinks.map((item) => {
@@ -866,13 +941,108 @@ export function PortfolioShell() {
       <footer className="section-shell pb-10">
         <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-xs uppercase tracking-[0.22em] text-slatecool sm:flex-row sm:items-center sm:justify-between">
           <p>Chandan Swarnakar</p>
-          <p>Frontend Development · React · Next.js · TypeScript · Real-time & AI</p>
+          <p>Software Engineering · React · Next.js · TypeScript · Real-time &amp; AI</p>
           <p className="inline-flex items-center gap-2">
             <FolderGit2 size={14} />
             Next.js 14 + Three.js + Framer Motion
           </p>
         </div>
       </footer>
+
+      <AnimatePresence>
+        {resumeOpen ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="fixed inset-0 z-[80] flex items-center justify-center p-2 sm:p-4"
+            aria-modal="true"
+            role="dialog"
+            aria-label="Resume preview"
+          >
+            <button
+              type="button"
+              aria-label="Close resume preview"
+              className="absolute inset-0 bg-black/70 backdrop-blur-md"
+              onClick={() => setResumeOpen(false)}
+            />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(245,158,11,0.16),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(148,163,184,0.12),transparent_30%)]" />
+
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.98 }}
+              transition={{ duration: 0.28, ease: "easeOut" }}
+              className="panel relative z-10 flex h-[94vh] w-full max-w-[96rem] flex-col overflow-hidden rounded-[1.5rem] border-amber-500/20 shadow-glow sm:rounded-[2rem]"
+            >
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ember/80 to-transparent" />
+              <div className="flex flex-col gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="rounded-2xl border border-ember/25 bg-ember/10 p-2.5 text-ember sm:p-3">
+                    <FileText size={20} />
+                  </div>
+                  <div>
+                    <p className="section-kicker">Resume Preview</p>
+                    <h3 className="mt-1 font-heading text-lg uppercase tracking-[0.14em] text-white sm:text-2xl">
+                      Chandan Swarnakar
+                    </h3>
+                    <p className="mt-1 text-[10px] uppercase tracking-[0.22em] text-slatecool sm:text-xs">
+                      Mr_Chandan_Resume.pdf · Software Engineer
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <a
+                    href="/Mr_Chandan_Resume.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-black/20 px-4 py-2.5 text-xs uppercase tracking-[0.2em] text-slatecool transition hover:border-ember/40 hover:text-white"
+                  >
+                    Open Tab
+                    <ExternalLink size={14} />
+                  </a>
+                  <a
+                    href="/Mr_Chandan_Resume.pdf"
+                    download
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-ember px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-charcoal transition hover:-translate-y-0.5 hover:bg-amber-300"
+                  >
+                    Download
+                    <Download size={14} />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setResumeOpen(false)}
+                    className="inline-flex items-center justify-center rounded-full border border-white/10 bg-black/20 p-2.5 text-slatecool transition hover:border-ember/40 hover:text-white"
+                    aria-label="Close preview"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative flex-1 bg-[#0c0d10] p-2 sm:p-3">
+                <div className="pointer-events-none absolute inset-x-10 top-0 h-28 bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.2),transparent_70%)]" />
+                <div className="relative h-full overflow-hidden rounded-[1rem] border border-amber-500/10 bg-[#1a1b1f] shadow-[0_0_0_1px_rgba(245,158,11,0.08),0_24px_90px_rgba(0,0,0,0.55)]">
+                  <div className="flex items-center justify-between border-b border-white/10 bg-black/30 px-4 py-2 text-[10px] uppercase tracking-[0.25em] text-slatecool">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-ember shadow-[0_0_10px_rgba(245,158,11,0.9)]" />
+                      Live Resume Preview
+                    </span>
+                    <span className="hidden sm:inline">Scroll to read · Download for best quality</span>
+                  </div>
+                  <iframe
+                    title="Mr Chandan Resume preview"
+                    src="/Mr_Chandan_Resume.pdf#toolbar=0&navpanes=0&zoom=125"
+                    className="h-[calc(100%-37px)] w-full bg-white"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </main>
   );
 }
