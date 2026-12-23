@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chandan Swarnakar | Frontend Developer",
+  title: "Chandan Swarnakar | Software Engineer",
   description:
-    "Frontend Developer with nearly 3 years of experience building production React, Next.js, Angular, and TypeScript applications across healthcare, ed-tech, government, and SaaS domains.",
+    "Software Engineer with 3+ years of experience building production React, Next.js, Angular, and TypeScript applications across SaaS, healthcare, education, and government products.",
 };
 
 export default function RootLayout({
